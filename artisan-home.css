@@ -161,6 +161,17 @@
   font-size:clamp(1.7rem,4vw,2.6rem);
   letter-spacing:.13em;
 }
+.artisan-home .brand-title-subline {
+  display:block;
+  margin-top:4px;
+  color:#dfc29a;
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.32em;
+  line-height:1.1;
+  text-transform:uppercase;
+}
 .artisan-home .hero-inner {
   gap:12px;
   padding:10px 6px 4px;
@@ -464,9 +475,38 @@ a.collection-link:hover {
   border-top:1px solid rgba(218,170,105,.24);
   border-bottom:1px solid rgba(218,170,105,.24);
 }
-.maker-note .artisan-eyebrow { margin:0 0 3px; }
-.maker-note .h2 { margin:0 0 4px; }
-.maker-note p:not(.artisan-eyebrow) { margin:0 auto 6px; max-width:54ch; font-size:17px; line-height:1.42; }
+.maker-note-layout {
+  display:grid;
+  grid-template-columns:minmax(150px,.62fr) minmax(0,1.38fr);
+  align-items:center;
+  gap:clamp(16px,3vw,30px);
+  max-width:860px;
+  margin:0 auto;
+}
+.maker-note-photo {
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(218,170,105,.32);
+  border-radius:12px;
+  background:rgba(16,15,13,.7);
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+}
+.maker-note-photo img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.maker-note-photo figcaption {
+  padding:7px 9px 9px;
+  color:rgba(230,209,177,.82);
+  font-size:12px;
+  line-height:1.3;
+  text-align:center;
+}
+.maker-note-copy { min-width:0; text-align:left; }
+.maker-note-copy .artisan-eyebrow { margin:0 0 3px; }
+.maker-note-copy .h2 { margin:0 0 4px; }
+.maker-note-copy p:not(.artisan-eyebrow) { margin:0 0 6px; max-width:54ch; font-size:17px; line-height:1.42; }
 .compact-footer { margin-top:0; padding:12px 10px 18px; }
 .compact-footer .footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 15px; margin:10px 0 0; }
 .compact-footer .footer-links a { min-height:36px; color:rgba(239,232,220,.83); font-size:15px; text-underline-offset:3px; }
@@ -541,6 +581,11 @@ a.collection-link:hover {
   .artisan-home .brand-title {
     letter-spacing:.08em;
   }
+  .artisan-home .brand-title-subline {
+    margin-top:3px;
+    font-size:11px;
+    letter-spacing:.28em;
+  }
   .artisan-home .hero-inner {
     padding-inline:0;
   }
@@ -580,10 +625,16 @@ a.collection-link:hover {
   .archive-entry-copy .h2 { font-size:clamp(20px,4.8vw,24px); line-height:1.16; }
   .archive-entry-copy p:not(.artisan-eyebrow) { font-size:15px; line-height:1.45; }
   .maker-note { padding:14px 4px; }
-  .maker-note p:not(.artisan-eyebrow) { font-size:16px; }
+  .maker-note-layout { grid-template-columns:minmax(112px,.58fr) minmax(0,1.42fr); gap:13px; }
+  .maker-note-copy .h2 { font-size:clamp(21px,5.2vw,26px); line-height:1.12; }
+  .maker-note-copy p:not(.artisan-eyebrow) { font-size:15px; line-height:1.4; }
+  .maker-note-photo figcaption { padding:6px; font-size:11px; }
   .compact-footer .footer-links { gap:3px 12px; }
 }
 @media(max-width:390px) {
+  .maker-note-layout { grid-template-columns:104px minmax(0,1fr); gap:11px; }
+  .maker-note-copy .h2 { font-size:21px; }
+  .maker-note-photo figcaption { font-size:10px; }
   .collection-tile > span { font-size:14px; }
   .archive-entry { grid-template-columns:110px minmax(0,1fr); gap:10px; }
   .archive-entry-copy .h2 { font-size:22px; }
@@ -592,6 +643,9 @@ a.collection-link:hover {
   .compact-footer .footer-links a { font-size:14px; }
 }
 @media(max-width:340px) {
+  .maker-note-layout { grid-template-columns:90px minmax(0,1fr); gap:10px; }
+  .maker-note-copy .h2 { font-size:20px; }
+  .maker-note-photo figcaption { padding:5px; font-size:9px; }
   .archive-entry { grid-template-columns:1fr; }
   .archive-entry-image { max-width:180px; margin:0 auto; }
   .archive-entry-copy { text-align:center; }
