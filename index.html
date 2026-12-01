@@ -61,7 +61,9 @@
       "@id": "https://laceleatherarcane.com/#website",
       "url": "https://laceleatherarcane.com/",
       "name": "Lace & Leather Arcane",
-      "publisher": { "@id": "https://laceleatherarcane.com/#organization" }
+      "publisher": {
+        "@id": "https://laceleatherarcane.com/#organization"
+      }
     }
   ]
 }
@@ -100,122 +102,18 @@
           "item": "https://laceleatherarcane.com/"
         }
       ]
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://laceleatherarcane.com/#catalog",
-      "name": "Lace & Leather Arcane Digital Archive",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Grimoire Parchment Textures — Grimoire Series Vol. 3",
-          "url": "https://laceleatherarcane.com/grimoire-pages.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Printable Grimoire Pages — Book of Shadows & Tarot",
-          "url": "https://laceleatherarcane.com/grimoire-journal-pages.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Fantasy Map Paper — Mapmakers Series",
-          "url": "https://laceleatherarcane.com/mapmaker-sheets.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Printable Parchment Paper — Parchment Light Vol. 1",
-          "url": "https://laceleatherarcane.com/light-aged-parchment-vol-1.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Victorian Printable Parchment — Parchment Light Vol. 2",
-          "url": "https://laceleatherarcane.com/parchment-light-vol-2.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "Printable Medieval Parchment — Illuminated Manuscripts Vol. 1",
-          "url": "https://laceleatherarcane.com/illuminated-manuscripts-vol-1.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "Dark Parchment Textures — Smithy",
-          "url": "https://laceleatherarcane.com/smithy-textures.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "Fantasy GUI Packs & RPG UI Assets",
-          "url": "https://laceleatherarcane.com/gui-packs.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "name": "The Bookmaker's Specimen Cabinet",
-          "url": "https://laceleatherarcane.com/buttons.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "name": "Wax Seal PNG Clipart — Old-World Bookmaker Embellishments",
-          "url": "https://laceleatherarcane.com/bookmaker-stickers-seals-vol-1.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
-          "name": "Vintage Junk Journal Printables — The Antiquarian's Cabinet",
-          "url": "https://laceleatherarcane.com/antiquarians-cabinet.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://laceleatherarcane.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Are these digital downloads or physical paper?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The current shop sells digital downloads. No printed paper or physical item is shipped with these products."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which files and paper sizes are included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Formats and sizes vary by pack. Check the individual product page for its JPG or PNG files, included PDF layouts, source dimensions and permitted uses before buying."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I print the parchment pages?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Choose an included PDF that matches your paper size and start with Actual size or 100% scaling. If your printer cannot print the full page, use its fit-to-printable-area option and check the preview. Print one test page before a full set."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How will I receive my files?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Digital delivery is by email after confirmed payment. You can purchase through the website without a marketplace account or app."
-          }
-        }
-      ]
     }
   ]
 }
   </script>
 
+  <script>
+    (() => {
+      const destinations = { packs: "digital-archive.html", process: "inspiration-gallery.html", faq: "help.html", maps: "commissions.html", "meet-the-maker": "about.html" };
+      const id = window.location.hash.slice(1);
+      if (destinations[id]) window.location.replace(`./${destinations[id]}${window.location.hash}`);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css?v=LL-20261027-SEO1" />
 
   <style>
@@ -802,7 +700,7 @@
   <meta name="ll:runic-intention" content="May those who seek what we create find their way here. May every exchange be fair and freely chosen. May our work bring abundance to maker and patron alike." />
   <link rel="stylesheet" href="/runic-beacon.css?v=LL-20261030-BEACON2" />
   <script src="/runic-beacon.js?v=LL-20261030-BEACON2" defer></script>
-  <link rel="stylesheet" href="artisan-home.css?v=LL-20261201-ARTISAN1" />
+  <link rel="stylesheet" href="artisan-home.css?v=LL-20261201-CONDENSED1" />
 </head>
 
 <body>
@@ -819,17 +717,17 @@
       <a class="artisan-home-link" href="#top">Lace &amp; Leather <span>Arcane</span></a>
       <div class="artisan-nav-links">
         <a href="#top">Home</a>
-        <a href="#handcrafted">Handcrafted</a>
-        <a href="#packs">Digital Archive</a>
-        <a href="#meet-the-maker">About</a>
+        <a href="./handcrafted.html">Handcrafted</a>
+        <a href="./digital-archive.html">Digital Archive</a>
+        <a href="./about.html">About</a>
       </div>
       <details class="artisan-mobile-menu">
         <summary aria-label="Site menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
         <div class="artisan-mobile-panel">
           <a href="#top">Home</a>
-          <a href="#handcrafted">Handcrafted</a>
-          <a href="#packs">Digital Archive</a>
-          <a href="#meet-the-maker">About</a>
+          <a href="./handcrafted.html">Handcrafted</a>
+          <a href="./digital-archive.html">Digital Archive</a>
+          <a href="./about.html">About</a>
         </div>
       </details>
       <button class="ll-home-btn ll-cart nav-cart" type="button" id="cartBtn" aria-label="Open cart">Cart</button>
@@ -845,593 +743,66 @@
         <p class="subtag">Handcrafted leatherwork, arcane curiosities and old-world artistry.</p>
         <div class="artisan-hero-actions">
           <a class="artisan-button artisan-button-primary" href="#handcrafted">Explore Handcrafted Goods</a>
-          <a class="artisan-button" href="#packs">Discover the Digital Archive</a>
-        </div>
-        <a class="artisan-checkout-link" href="./pay.html?_v=LL-20261014-STRIPE5" rel="noopener noreferrer">Already have items in your cart? Open checkout</a>
-
-        <div class="usecase-row" aria-label="Digital product examples">
-          <a class="ll-home-btn ll-usecase" href="#process" aria-label="See what creators make with Lace and Leather digital assets">
-            <span class="sr-only">How Creators Use Our Digital Assets</span>
-          </a>
-        </div>
+          </div>
       </div>
     </header>
 
-    <section class="glass section workbench-section" id="handcrafted" aria-labelledby="workbench-heading">
-      <p class="artisan-eyebrow">Handcrafted Goods</p>
+    <section class="workbench-section section" id="handcrafted" aria-labelledby="workbench-heading">
       <h2 class="h2" id="workbench-heading">From the Workbench</h2>
-      <p class="workbench-intro">Real pieces from the workshop, shown in their original photographs. Availability, pricing and order details remain unconfirmed, so these showcases are not available for physical checkout.</p>
-
-      <div class="workbench-grid">
-        <article class="workbench-card" id="work-mushrooms">
-          <div class="workbench-photo">
-            <img src="./assets/handcrafted-preview/mushroom-keychains-workbench.webp" alt="Handmade leather mushroom keychains arranged on a weathered woodland table." width="1122" height="1402" loading="lazy" decoding="async" />
-          </div>
-          <div class="workbench-copy">
-            <p class="workbench-collection">Small Treasures</p>
-            <h3>Leather Mushroom Keychains</h3>
-            <p>Layered leather mushrooms in a range of colorways, gathered together for a woodland photograph.</p>
-            <span class="workbench-status">Showcase only · not listed for sale</span>
-          </div>
-        </article>
-
-        <article class="workbench-card" id="work-purses">
-          <div class="workbench-photo">
-            <img src="./assets/handcrafted-preview/coin-purses-workbench.webp" alt="Two handmade leather coin purses with ornate brass-tone kiss-lock frames on a worktable." width="1448" height="1086" loading="lazy" decoding="async" />
-          </div>
-          <div class="workbench-copy">
-            <p class="workbench-collection">Pouches &amp; Reliquaries</p>
-            <h3>Leather Coin Purses</h3>
-            <p>Two leather purses with metal kiss-lock frames, photographed among the materials of the workshop.</p>
-            <span class="workbench-status">Showcase only · not listed for sale</span>
-          </div>
-        </article>
-
-        <article class="workbench-card" id="work-book-harness">
-          <div class="workbench-photo">
-            <img src="./assets/handcrafted-preview/book-harness-workbench.webp" alt="Handmade leather book harness fitted around a hardcover book with a floral cover." width="1086" height="1448" loading="lazy" decoding="async" />
-          </div>
-          <div class="workbench-copy">
-            <p class="workbench-collection">Book &amp; Journal Goods</p>
-            <h3>Leather Book Harness</h3>
-            <p>A leather carrying harness fitted around a book, with warm-toned metal hardware.</p>
-            <span class="workbench-status">Showcase only · not listed for sale</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="collection-area" aria-labelledby="collection-heading">
-        <h3 id="collection-heading">Browse the Collections</h3>
-        <div class="collection-grid">
-          <a class="collection-link" href="#work-mushrooms"><span>Small Treasures</span><span aria-hidden="true">↗</span></a>
-          <a class="collection-link" href="#work-purses"><span>Pouches &amp; Reliquaries</span><span aria-hidden="true">↗</span></a>
-          <a class="collection-link" href="#work-book-harness"><span>Book &amp; Journal Goods</span><span aria-hidden="true">↗</span></a>
-          <div class="collection-link collection-pending"><span>Bags &amp; Satchels</span><small>Collection entry will follow confirmed work.</small></div>
-        </div>
+      <div class="collection-grid collection-grid-four">
+        <a class="collection-tile collection-featured" href="./handcrafted.html#small-treasures">
+          <img src="./assets/handcrafted-preview/mushroom-keychains-workbench.webp" alt="Handmade leather mushroom keychains arranged on a weathered woodland table." width="1122" height="1402" loading="lazy" decoding="async" />
+          <span>Small Treasures <span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="collection-tile" href="./handcrafted.html#pouches-reliquaries">
+          <img src="./assets/handcrafted-preview/coin-purses-workbench.webp" alt="Two handmade leather coin purses with ornate brass-tone kiss-lock frames on a worktable." width="1448" height="1086" loading="lazy" decoding="async" />
+          <span>Pouches &amp; Reliquaries <span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="collection-tile" href="./handcrafted.html#book-journal-goods">
+          <img src="./assets/handcrafted-preview/book-harness-workbench.webp" alt="Handmade leather book harness fitted around a hardcover book with a floral cover." width="1086" height="1448" loading="lazy" decoding="async" />
+          <span>Book &amp; Journal Goods <span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="collection-tile collection-oakenson" href="./handcrafted.html#bags-satchels">
+          <span class="collection-image-blank" aria-hidden="true"></span>
+          <span>Bags &amp; Satchels <span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
 
-    <section class="glass section" id="packs" aria-labelledby="digital-archive-heading">
-      <p class="artisan-eyebrow">Digital Division</p>
-      <h2 class="h2" id="digital-archive-heading">The Digital Archive</h2>
-      <p class="muted">Explore aged parchment, illuminated manuscripts, printable curiosities and digital resources for makers, storytellers and worldbuilders.</p>
-
-      <div class="shop-explainer" aria-label="What you get">
-        <span><strong>Ready-to-use artwork.</strong> High-resolution textures, printable pages and digital assets for your projects.</span>
-        <span><strong>Common print sizes.</strong> Prepared size options where included—check each pack’s Details for sizes and formats.</span>
-        <span><strong>Digital downloads.</strong> Files delivered by email after purchase. Print at home or use them digitally.</span>
-      </div>
-
-      <div class="packs">
-        <!-- GRIMOIRE SERIES -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="grimoire" aria-label="Preview Grimoire Series Vol. 3">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/08a790/8748883553/il_fullxfull.8748883553_1uqi.jpg" alt="Grimoire Series Vol. 3 aged parchment texture pack cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Grimoire Parchment Textures</div>
-              <div class="pack-note muted">12 aged spellbook textures</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Grimoire Series">
-            <a class="pack-details" href="./grimoire-pages.html">Details</a>
-            <div class="pack-price muted">$4.25</div>
-            <button class="ll-add-btn" type="button" data-add="grimoire" aria-label="Add Grimoire Pages to cart"></button>
-          </div>
-        </div>
-
-        <!-- GRIMOIRE JOURNAL PAGES -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="grimoirejournal" aria-label="Preview Grimoire Journal Pages">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/06ec36/8701032852/il_fullxfull.8701032852_glk6.jpg" alt="Grimoire Journal Pages cover for printable Book of Shadows, tarot and ritual journal layouts" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Printable Grimoire Pages</div>
-              <div class="pack-note muted">Book of Shadows &amp; tarot printables</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Grimoire Journal Pages">
-            <a class="pack-details" href="./grimoire-journal-pages.html">Details</a>
-            <div class="pack-price muted">$3.50</div>
-            <button class="ll-add-btn" type="button" data-add="grimoire-journal" aria-label="Add Grimoire Journal Pages to cart"></button>
-          </div>
-        </div>
-
-        <!-- MAPMAKER -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="mapmaker" aria-label="Preview Mapmaker Sheets">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/05bca3/8748872713/il_fullxfull.8748872713_fayx.jpg" alt="Mapmakers Series new cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Fantasy Map Paper</div>
-              <div class="pack-note muted">15 aged cartography textures</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Mapmaker Sheets">
-            <a class="pack-details" href="./mapmaker-sheets.html">Details</a>
-            <div class="pack-price muted">$5.00</div>
-            <button class="ll-add-btn" type="button" data-add="mapmaker" aria-label="Add Mapmaker Sheets to cart"></button>
-          </div>
-        </div>
-
-        <!-- VOL ONE -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="volone" aria-label="Preview Light Aged Parchment Vol One">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/a91591/8748889273/il_fullxfull.8748889273_j59y.jpg" alt="Parchment Light Vol. 1 new cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Printable Parchment Paper</div>
-              <div class="pack-note muted">10 light antique paper textures</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Light Aged Parchment Vol One">
-            <a class="pack-details" href="./light-aged-parchment-vol-1.html">Details</a>
-            <div class="pack-price muted">$4.25</div>
-            <button class="ll-add-btn" type="button" data-add="volone" aria-label="Add Vol One to cart"></button>
-          </div>
-        </div>
-
-
-        <!-- PARCHMENT LIGHT VOL TWO -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="voltwo" aria-label="Preview Parchment Light Vol. 2">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/e2064c/8749308451/il_fullxfull.8749308451_sfyu.jpg" alt="Parchment Light Vol. 2 new cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Victorian Printable Parchment</div>
-              <div class="pack-note muted">8 ornate antique parchment pages</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Parchment Light Vol. 2">
-            <a class="pack-details" href="./parchment-light-vol-2.html">Details</a>
-            <div class="pack-price muted">$3.75</div>
-            <button class="ll-add-btn" type="button" data-add="voltwo" aria-label="Add Parchment Light Vol. 2 to cart"></button>
-          </div>
-        </div>
-
-        <!-- ILLUMINATED MANUSCRIPTS -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="illuminated" aria-label="Preview Illuminated Manuscripts Vol. 1">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/3413c5/8771796859/il_fullxfull.8771796859_fwe5.jpg" alt="Illuminated Manuscripts Vol. 1 cover with aged medieval parchment pages and botanical illumination" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Printable Medieval Parchment</div>
-              <div class="pack-note muted">14 medieval parchment pages</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Illuminated Manuscripts Vol. 1">
-            <a class="pack-details" href="./illuminated-manuscripts-vol-1.html">Details</a>
-            <div class="pack-price muted">$5.00</div>
-            <button class="ll-add-btn" type="button" data-add="illuminated" aria-label="Add Illuminated Manuscripts Vol. 1 to cart"></button>
-          </div>
-        </div>
-
-
-        <!-- ANTIQUARIAN'S CABINET -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="antiquarian" aria-label="Preview The Antiquarian's Cabinet Junk Journal Textures Vol. 1">
-            <img decoding="async" src="./assets/covers/antiquarians-cabinet-vol-1.webp" alt="The Antiquarian’s Cabinet Vol. 1 cover with aged journal papers on a candlelit bookmaker’s worktable" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Vintage Junk Journal Printables</div>
-              <div class="pack-note muted">20 archive papers · PNG + PDF</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy The Antiquarian's Cabinet">
-            <a class="pack-details" href="./antiquarians-cabinet.html">Details</a>
-            <div class="pack-price muted">$7.50</div>
-            <button class="ll-add-btn" type="button" data-add="antiquarians-cabinet" aria-label="Add The Antiquarian's Cabinet to cart"></button>
-          </div>
-        </div>
-
-        <!-- SMITHY (NEW) -->
-        <div class="pack-wrap">
-          <button class="pack" type="button" data-pack="smithy" aria-label="Preview Smithy Textures">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/b6bf34/8748925265/il_fullxfull.8748925265_9po1.jpg" alt="Smithy Textures new cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Dark Parchment Textures</div>
-              <div class="pack-note muted">12 forge-worn RPG textures</div>
-            </div>
-          </button>
-
-          <div class="pack-buy" aria-label="Buy Smithy Textures">
-            <a class="pack-details" href="./smithy-textures.html">Details</a>
-            <div class="pack-price muted">$5.00</div>
-            <button class="ll-add-btn" type="button" data-add="smithy" aria-label="Add Smithy Textures to cart"></button>
-          </div>
-        </div>
-
-        <!-- BOOKMAKER STICKERS & SEALS -->
-        <div class="pack-wrap">
-          <a class="pack" href="./bookmaker-stickers-seals-vol-1.html" aria-label="View Old-World Bookmaker Stickers and Seals Vol. 1">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/7956b4/8748943977/il_fullxfull.8748943977_72cd.jpg" alt="Old-World Bookmaker Stickers and Seals Vol. 1 cover" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Wax Seal PNG Clipart</div>
-              <div class="pack-note muted">10 transparent fantasy embellishments</div>
-            </div>
-          </a>
-
-          <div class="pack-buy" aria-label="Buy Old-World Bookmaker Stickers and Seals Vol. 1">
-            <a class="pack-details" href="./bookmaker-stickers-seals-vol-1.html">Details</a>
-            <div class="pack-price muted">$2.00</div>
-            <button class="ll-add-btn" type="button" data-add="bookmaker" aria-label="Add Old-World Bookmaker Stickers and Seals Vol. 1 to cart"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass section" aria-label="Fantasy GUI Packs">
-      <h2 class="h2">GUI Packs</h2>
-      <p class="muted">Complete fantasy interface kits for games, websites, TTRPG tools and interactive projects.</p>
-      <div class="packs">
-        <div class="pack-wrap">
-          <a class="pack" href="./gui-packs.html#full-gui" aria-label="View Fantasy RPG GUI Pack">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/3ffb14/8680221422/il_fullxfull.8680221422_a8je.jpg" alt="Fantasy RPG GUI Pack with leather, brass, parchment and arcane interface assets" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Fantasy RPG GUI Pack</div>
-              <div class="pack-note muted">125 transparent PNG interface assets</div>
-            </div>
-          </a>
-          <div class="pack-buy" aria-label="Buy Fantasy RPG GUI Pack">
-            <a class="pack-details" href="./gui-packs.html#full-gui">Details</a>
-            <div class="pack-price muted">$12.00</div>
-            <button class="ll-add-btn" type="button" data-add="gui-pack" aria-label="Add Fantasy RPG GUI Pack to cart"></button>
-          </div>
-        </div>
-
-        <div class="pack-wrap">
-          <a class="pack" href="./gui-packs.html#ui-buttons" aria-label="View Arcane Fantasy UI Buttons Vol. 1">
-            <img decoding="async" src="https://i.etsystatic.com/63811998/r/il/efa089/8679038998/il_fullxfull.8679038998_8913.jpg" alt="Arcane Fantasy UI Buttons Vol. 1 collection of ten transparent fantasy interface assets" loading="lazy" />
-            <div class="pack-meta">
-              <div class="pack-title">Arcane Fantasy UI Buttons Vol. 1</div>
-              <div class="pack-note muted">10 transparent PNG interface assets</div>
-            </div>
-          </a>
-          <div class="pack-buy" aria-label="Buy Arcane Fantasy UI Buttons Vol. 1">
-            <a class="pack-details" href="./gui-packs.html#ui-buttons">Details</a>
-            <div class="pack-price muted">$2.00</div>
-            <button class="ll-add-btn" type="button" data-add="ui-buttons" aria-label="Add Arcane Fantasy UI Buttons Vol. 1 to cart"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass section specimen-home-card" aria-label="The Bookmaker's Specimen Cabinet">
-      <h2 class="h2">Explore the Specimen Cabinet</h2>
-      <p class="muted specimen-card-lede">Wax seals, books &amp; keys, celestial curiosities, lunar specimens and more.</p>
-
-      <a href="./buttons.html" class="buttons-banner-link" aria-label="Explore the Bookmaker's Specimen Cabinet">
-        <img decoding="async"
-          src="./assets/specimen-cabinet-home-banner-20261019.webp"
-          width="1536"
-          height="864"
-          alt="The Bookmaker's Specimen Cabinet: a luna moth above an antique sign, surrounded by wax seals, books, keys, celestial ornaments and crystals"
-          class="buttons-banner-img"
-          loading="lazy"
-        />
+    <section class="archive-entry section" aria-labelledby="digital-archive-heading">
+      <a class="archive-entry-image" href="./digital-archive.html" aria-label="Browse the Digital Archive">
+        <img src="./assets/covers/antiquarians-cabinet-vol-1.webp" alt="Cover artwork for The Antiquarian's Cabinet Vol. 1 digital texture collection." width="1200" height="1200" loading="lazy" decoding="async" />
       </a>
-    </section>
-
-    <section id="maps" class="glass section section-maps" aria-label="Custom fantasy maps">
-      <h2 class="h2">Custom Fantasy Maps</h2>
-      <p class="muted">
-        Hand-drawn parchment cartography for D&amp;D campaigns, novels, and worldbuilding.
-      </p>
-
-      <div class="maps-grid" aria-label="Map examples">
-        <figure class="map-card" data-map="suneen" tabindex="0" role="button" aria-label="Preview map: Suneen Reef">
-          <div class="map-thumb">
-            <img decoding="async" src="./assets/maps/suneen-reef.webp" alt="Fantasy map example - Suneen Reef" loading="lazy" />
-          </div>
-          <figcaption class="map-caption">
-            <span class="map-name">Suneen Reef</span>
-            <span class="map-tagline">ringed reef &amp; coastal settlements</span>
-          </figcaption>
-        </figure>
-
-        <figure class="map-card" data-map="whispering" tabindex="0" role="button" aria-label="Preview map: Whispering Bay">
-          <div class="map-thumb">
-            <img decoding="async" src="./assets/maps/whispering-bay.webp" alt="Fantasy map example - Whispering Bay" loading="lazy" />
-          </div>
-          <figcaption class="map-caption">
-            <span class="map-name">Whispering Bay</span>
-            <span class="map-tagline">shadowed shores &amp; hidden coves</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="maps-copy">
-        <p>
-          Islands, regions, and towns illustrated on aged parchment with custom coastlines, labels, and compasses,
-          tuned for print and digital campaigns alike.
-        </p>
-        <p><strong>Deliverables:</strong> High-resolution PNG/JPG, print-ready at 300 DPI, optional transparent background.</p>
-        <p><strong>Availability:</strong> 3 custom map slots open each month.</p>
-      </div>
-
-      <p class="maps-ward muted">
-        Protection ward: previews stay here. No reuse, resale, or training data. Full-resolution files are delivered privately to clients.
-      </p>
-
-      <div class="maps-cta">
-        <button class="maps-btn" type="button" id="openCommission">
-          <img decoding="async" class="wax-seal-img" src="./assets/custom-maps-button.webp" alt="Request a custom map slot" />
-        </button>
+      <div class="archive-entry-copy">
+        <p class="artisan-eyebrow">Digital Division</p>
+        <h2 class="h2" id="digital-archive-heading">The Digital Archive</h2>
+        <p>A collection of aged parchment, illuminated manuscripts and digital resources for makers and storytellers.</p>
+        <a class="text-link" href="./digital-archive.html">Explore the Digital Archive <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-
-    <!-- One inspiration gallery on the homepage, using the eight approved Etsy use-case images. -->
-    <section id="process" class="glass section" aria-labelledby="process-heading">
-      <h2 id="process-heading" class="h2">Made for What You Create</h2>
-      <p class="muted">Old-world texture, room for your ideas. See our parchment, journal pages and transparent embellishments in creative projects, then explore the packs used to make them.</p>
-      <p class="uc-disclosure">Styled project examples using Lace &amp; Leather digital artwork. Products are digital downloads; the printed pieces, journals, devices and props shown are not included.</p>
-    <div class="uc-grid" aria-label="Creative project examples from our Etsy collection">
-                <figure class="uc-card" id="illuminated-journal">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/f40cc7/8771805215/il_570xN.8771805215_kr1a.jpg" alt="Styled open-journal example displaying Lace &amp; Leather illuminated manuscript parchment with medieval borders." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Illuminated Journal Pages</h2>
-                    <p class="uc-card-description">Medieval-style borders in an open journal, with generous room for writing.</p>
-                    <a class="uc-product-link" href="./illuminated-manuscripts-vol-1.html">Explore Illuminated Manuscripts</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="printing-pages">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/9c7fc5/8772005561/il_570xN.8772005561_tla2.jpg" alt="Styled home printer producing a medieval manuscript page with a pen, books and a second page on the desk." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Print Your Own Parchment</h2>
-                    <p class="uc-card-description">A home-printer scene showing how illustrated pages can become a paper project.</p>
-                    <a class="uc-product-link" href="./illuminated-manuscripts-vol-1.html">View the Manuscript Pack</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="junk-journal-crafting">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/813aaa/8724176930/il_570xN.8724176930_it8x.jpg" alt="Junk journal craft-table scene with illuminated parchment pages, scissors, glue and paper trimmings." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Junk Journal Crafting</h2>
-                    <p class="uc-card-description">Cut, layer and arrange printable manuscript pages in a creative journal.</p>
-                    <a class="uc-product-link" href="./illuminated-manuscripts-vol-1.html">Shop Medieval Pages</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="cutout-embellishments">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/39ddb5/8723199826/il_570xN.8723199826_tvyu.jpg" alt="Styled craft table with printed Bookmaker embellishments, cut-out shapes, scissors and paper trimmings." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Cut-Out Bookmaker Embellishments</h2>
-                    <p class="uc-card-description">Print and trim wax seals and small motifs for journals and collages.</p>
-                    <a class="uc-product-link" href="./bookmaker-stickers-seals-vol-1.html">Explore Stickers &amp; Seals</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="digital-journal">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/d0c704/8723199820/il_570xN.8723199820_7pna.jpg" alt="Tablet displaying an example digital journal decorated with transparent Bookmaker lantern, stag and moon PNG designs." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Digital Journal Decoration</h2>
-                    <p class="uc-card-description">Layer transparent seals, lanterns and emblems into your own digital layouts.</p>
-                    <a class="uc-product-link" href="./bookmaker-stickers-seals-vol-1.html">Browse Transparent PNGs</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="antiquarian-journals">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/e2f7bd/8745608366/il_570xN.8745608366_qxyw.jpg" alt="Styled creative use-case preview featuring aged paper artwork from the Antiquarian&#39;s Cabinet collection." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Vintage Journal Papers</h2>
-                    <p class="uc-card-description">Turn aged archive-style paper into printable pages and layered journals.</p>
-                    <a class="uc-product-link" href="./antiquarians-cabinet.html">Explore Antiquarian&#39;s Cabinet</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="antiquarian-collage">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/5220ee/8745608458/il_570xN.8745608458_p7oq.jpg" alt="Vintage-style antiquarian aged parchment use-case scene illustrating printable journal and collage possibilities." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Aged Paper &amp; Collage</h2>
-                    <p class="uc-card-description">Timeworn textures for scrapbooks, grimoire layouts and paper collages.</p>
-                    <a class="uc-product-link" href="./antiquarians-cabinet.html">Shop Vintage Paper Textures</a>
-                  </figcaption>
-                </figure>
-    
-                <figure class="uc-card" id="light-parchment">
-                  <div class="uc-art">
-                    <img class="uc-img" src="https://i.etsystatic.com/63811998/r/il/9cc5a2/7688066239/il_570xN.7688066239_it9u.jpg" alt="Styled creative example showing softly aged ivory parchment paper used for vintage-inspired journal pages." loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  </div>
-                  <figcaption class="uc-cap">
-                    <h2 class="uc-card-title">Everyday Aged Parchment</h2>
-                    <p class="uc-card-description">Soft ivory papers make a subtle foundation for writing and stationery.</p>
-                    <a class="uc-product-link" href="./light-aged-parchment-vol-1.html">Explore Parchment Light</a>
-                  </figcaption>
-                </figure>
-              </div>
-      <p class="uc-print-guide">Planning to print? Read our <a href="./journal/how-to-print-parchment-paper.html">parchment printing guide</a> for sizing and test-print advice.</p>
-      <p class="shop-line muted">Find us elsewhere</p>
-      
-                <div class="social-icons" aria-label="Alternative storefronts and social platforms">
-                  <a class="seal seal-itch" href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
-                    <img decoding="async" src="./assets/social-icons/itch-icon.webp" alt="itch.io" />
-                  </a>
-      
-                  <a class="seal seal-etsy" href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer" aria-label="Etsy">
-                    <img decoding="async" src="./assets/social-icons/etsy-icon.webp" alt="Etsy" />
-                  </a>
-      
-                  <a class="seal seal-instagram" href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                    <img decoding="async" src="./assets/social-icons/instagram-icon.webp" alt="Instagram" />
-                  </a>
-      
-                  <a class="seal seal-pinterest" href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-                    <img decoding="async" src="./assets/social-icons/pinterest-icon.webp" alt="Pinterest" />
-                  </a>
-                </div>
+    <section class="maker-note section" aria-labelledby="maker-title">
+      <p class="artisan-eyebrow">A note from the workbench</p>
+      <h2 class="h2" id="maker-title">Meet the Maker</h2>
+      <p>Inspired by folklore. Crafted with intention. Made for those who find wonder in the ordinary.</p>
+      <a class="text-link" href="./about.html">A little more about the maker <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="section section-copy">
-      <h2>Printable parchment paper, junk journal pages &amp; grimoire printables</h2>
-      <p>
-        Browse aged parchment and <strong>old paper textures</strong> for journal makers, bookbinders, designers and worldbuilders.
-        Start with <a href="./light-aged-parchment-vol-1.html"><strong>printable parchment paper</strong></a> with clean writing centers,
-        choose <a href="./antiquarians-cabinet.html"><strong>vintage junk journal printables</strong></a> with archive details,
-        or use <a href="./grimoire-journal-pages.html"><strong>printable grimoire pages</strong></a> for tarot, ritual notes and reflection.
-      </p>
-      <p>
-        Paper packs include image files and prepared PDF layouts for common print sizes.
-        Use them for fantasy stationery, book interiors, scrapbooking, digital collage and campaign handouts.
-        Each product page explains the included formats, sizes, print resolution and permitted uses.
-      </p>
-      <p>
-        The collection now reaches beyond texture packs too. Browse
-        <a href="./illuminated-manuscripts-vol-1.html"><strong>illuminated manuscript pages</strong></a>
-        for writing, junk journals and lore handouts, or explore
-        <a href="./gui-packs.html"><strong>fantasy GUI packs and RPG interface assets</strong></a>
-        for games, websites, TTRPG tools and interactive projects. The
-        <a href="./buttons.html">Bookmaker's Specimen Cabinet</a> remains a separate collection of individual decorative interface pieces.
-      </p>
-    </section>
-
-    <section class="section section-copy" id="faq" aria-labelledby="shop-faq-heading">
-      <h2 id="shop-faq-heading">Before you choose a digital paper pack</h2>
-      <details class="specs">
-        <summary><strong>Are these digital downloads or physical paper?</strong></summary>
-        <p>The current shop sells digital downloads. No printed paper or physical item is shipped with these products.</p>
-      </details>
-      <details class="specs">
-        <summary><strong>Which files and paper sizes are included?</strong></summary>
-        <p>Formats and sizes vary by pack. Check the individual product page for its JPG or PNG files, included PDF layouts, source dimensions and permitted uses before buying.</p>
-      </details>
-      <details class="specs">
-        <summary><strong>How do I print the parchment pages?</strong></summary>
-        <p>Choose an included PDF that matches your paper size and start with Actual size or 100% scaling. If your printer cannot print the full page, use its fit-to-printable-area option and check the preview. Print one test page before a full set.</p>
-      </details>
-      <details class="specs">
-        <summary><strong>How will I receive my files?</strong></summary>
-        <p>Digital delivery is by email after confirmed payment. You can purchase through the website without a marketplace account or app.</p>
-      </details>
-      <p style="margin-top:16px">For file formats, print scaling and choosing a pack, read our <a href="./journal/how-to-print-parchment-paper.html">guide to printing parchment paper and journal pages</a>.</p>
-    </section>
-
-    <section class="ll-projects" aria-label="In the Wild">
-      <div class="wrap">
-        <h2>In the Wild</h2>
-        <p class="ll-projects-intro">
-          A look at Lace &amp; Leather digital artwork in use across these live projects.
-        </p>
-
-        <div class="ll-project-btns" role="list" aria-label="Live sites using Lace &amp; Leather assets">
-          <a class="ll-project-btn" role="listitem" href="https://blackstagweb.com" target="_blank" rel="noopener noreferrer" aria-label="Open blackstagweb.com">
-            <img decoding="async" src="./project-btns/bsw-btn.webp" alt="blackstagweb.com" loading="lazy" />
-          </a>
-
-          <a class="ll-project-btn" role="listitem" href="https://leafdeli.com" target="_blank" rel="noopener noreferrer" aria-label="Open leafdeli.com">
-            <img decoding="async" src="./project-btns/leaf-btn.webp" alt="leafdeli.com" loading="lazy" />
-          </a>
-
-          <a class="ll-project-btn" role="listitem" href="https://southernpresswashing.com" target="_blank" rel="noopener noreferrer" aria-label="Open southernpresswashing.com">
-            <img decoding="async" src="./project-btns/spw-btn.webp" alt="southernpresswashing.com" loading="lazy" />
-          </a>
-
-          <a class="ll-project-btn" role="listitem" href="https://stagandstonecoffee.com" target="_blank" rel="noopener noreferrer" aria-label="Open stagandstonecoffee.com">
-            <img decoding="async" src="./project-btns/s%26s-btn.webp" alt="stagandstonecoffee.com" loading="lazy" />
-          </a>
-
-          <a class="ll-project-btn" role="listitem" href="https://clearviewkennels.com" target="_blank" rel="noopener noreferrer" aria-label="Open clearviewkennels.com">
-            <img decoding="async" src="./project-btns/cvk-btn.webp" alt="clearviewkennels.com" loading="lazy" />
-          </a>
-
-          <a class="ll-project-btn" role="listitem" href="https://cavaliercountry.farm" target="_blank" rel="noopener noreferrer" aria-label="Open cavaliercountry.farm">
-            <img decoding="async" src="./project-btns/ccf-btn.webp" alt="cavaliercountry.farm" loading="lazy" />
-          </a>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Maker portrait: authentic photograph, light/colour retouch only -->
-    <section id="meet-the-maker" class="maker-section" aria-labelledby="maker-title">
-      <div class="maker-grid">
-        <figure class="maker-portrait">
-          <img
-            src="./assets/lace-leather-meet-the-maker.jpg"
-            alt="The maker behind Lace &amp; Leather Arcane wearing a rust-red hat and glasses, smiling and holding a white coffee mug."
-            width="1394" height="1536" loading="lazy" decoding="async" />
-          <figcaption class="maker-caption">A cup of coffee, a pointed hat, and a workshop full of ideas.</figcaption>
-        </figure>
-        <div class="maker-copy">
-          <p class="maker-eyebrow">A note from the workbench</p>
-          <h2 id="maker-title">Meet the Maker</h2>
-          <p>Hey there! I'm the person behind Lace &amp; Leather Arcane. My interests run from worn leather and metalwork to old books, folklore, and objects that seem to carry a story of their own.</p>
-          <p>The workshop brings together leather, old books, folklore, and objects with a story to tell. I make original designs and choose materials for the character they bring to a piece.</p>
-          <p>For a new leather design, I stitch the first example by hand before refining the method for further pieces. The digital archive remains here too, built for makers, bookbinders, and tabletop storytellers.</p>
-          <a class="maker-link" href="#handcrafted">Explore the handmade work <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-
-    <footer class="site-footer">
-      <p class="footer-sub">
-        Website by
-        <a href="https://blackstagweb.com" rel="noopener noreferrer">Black Stag Web Studio</a>
-      </p>
-
+    <footer class="site-footer compact-footer">
       <div class="footer-inner">
-        <div class="brand">Lace &amp; Leather</div>
-        <div class="muted">Handcrafted goods · Digital Archive · Independent workshop</div>
-
-        <div class="footer-links" style="margin-top:10px;">
-          <a href="#handcrafted" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">Handcrafted Goods</a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="#packs" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">Digital Archive</a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="#meet-the-maker" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">About the Maker</a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="#maps" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">Commissions</a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="./refunds.html" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">
-            Digital Delivery and Refunds
-          </a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="./privacy-policy.html" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">
-            Privacy Policy
-          </a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="./journal/" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">
-            Field Notes
-          </a>
-          <span aria-hidden="true" style="margin:0 9px; opacity:.6;">·</span>
-          <a href="mailto:lace.and.leather65@gmail.com" class="muted" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.16);">Support</a>
-        </div>
+        <div class="brand">Lace &amp; Leather Arcane</div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="./about.html">About</a>
+          <a href="mailto:lace.and.leather65@gmail.com">Contact</a>
+          <a href="./refunds.html">Digital delivery &amp; returns</a>
+          <a href="./help.html">Help &amp; printing</a>
+          <a href="./privacy-policy.html">Privacy</a>
+          <a href="./digital-archive.html#licensing">Digital licensing</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./commissions.html">Commissions</a>
+          <a href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer">Etsy</a><a href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer">Pinterest</a><a href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+        </nav>
+        <p class="footer-note">Handcrafted goods · Digital Archive · Independent workshop</p>
       </div>
     </footer>
   </main>
