@@ -431,7 +431,7 @@ a.collection-link:hover {
   background:rgba(20,18,16,.42);
 }
 .archive-entry-image { display:block; overflow:hidden; border-radius:10px; }
-.archive-entry-image img { display:block; width:100%; aspect-ratio:1.15; object-fit:cover; }
+.archive-entry-image img { display:block; width:100%; height:auto; aspect-ratio:1.15; object-fit:cover; }
 .archive-entry-copy { text-align:left; }
 .archive-entry-copy .artisan-eyebrow { margin:0 0 4px; }
 .archive-entry-copy .h2 { margin:0 0 6px; }
