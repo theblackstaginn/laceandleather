@@ -151,7 +151,25 @@
     body.pay-page .pay-summary-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(64,39,20,.16);font-weight:800}
     body.pay-page .pay-summary-row small{display:block;font-weight:650;opacity:.76}
     body.pay-page .pay-summary-row strong{white-space:nowrap}
-    @media(max-width:520px){body.pay-page .pay-field-row{grid-template-columns:1fr}}
+    body.pay-page .pay-item{align-items:center}
+    body.pay-page .pay-item-name{flex:1;min-width:0}
+    body.pay-page .pay-item-meta{align-items:flex-end;flex-direction:column;gap:5px}
+    body.pay-page .pay-cart-controls{display:flex;align-items:center;gap:4px}
+    body.pay-page .pay-cart-action{
+      min-width:36px;min-height:36px;padding:4px 8px;
+      border:1px solid rgba(64,39,20,.35);border-radius:8px;
+      background:rgba(255,255,255,.2);color:#24170d;
+      font:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer
+    }
+    body.pay-page .pay-cart-action-remove{padding:4px 7px;font-size:12px}
+    body.pay-page .pay-cart-action:focus-visible{outline:2px solid rgba(120,81,38,.7);outline-offset:2px}
+    body.pay-page .pay-cart-action:disabled{cursor:not-allowed;opacity:.5}
+    @media(max-width:520px){
+      body.pay-page .pay-field-row{grid-template-columns:1fr}
+      body.pay-page .pay-item{gap:6px}
+      body.pay-page .pay-item-meta{gap:4px;font-size:14px}
+      body.pay-page .pay-cart-action{min-width:34px;min-height:34px}
+    }
 
     body.pay-page .pay-action-stack{
       display:grid;
@@ -730,6 +748,7 @@
       for(const id of BOOK_FIT_INPUT_IDS)$(id).disabled=!!busy||isLocked();
       $("quoteShippingBtn").disabled=!!busy||isLocked();
       for(const radio of document.querySelectorAll('input[name="shippingService"]'))radio.disabled=!!busy||isLocked();
+      syncCartControls_();
       if($("stripePayBtn")){
         $("stripePayBtn").disabled = !!busy || !isLocked() || !loadCart().length;
       }
@@ -746,6 +765,7 @@
       for(const id of BOOK_FIT_INPUT_IDS)$(id).disabled=!!ready;
       $("quoteShippingBtn").disabled=!!ready;
       for(const radio of document.querySelectorAll('input[name="shippingService"]'))radio.disabled=!!ready;
+      syncCartControls_();
       if($("stripePayBtn")){
         $("stripePayBtn").disabled = !ready || actionInFlight;
       }
@@ -841,16 +861,35 @@
         const meta = document.createElement("div");
         meta.className = "pay-item-meta";
 
+        const itemQty = Math.max(1, Number(item.qty || 1));
         const qty = document.createElement("span");
         qty.className = "pay-item-qty";
-        qty.textContent = `×${Math.max(1, Number(item.qty || 1))}`;
+        qty.textContent = `×${itemQty}`;
 
         const price = document.createElement("span");
         price.className = "pay-item-price";
-        price.textContent = money(Number(item.price || 0) * Math.max(1, Number(item.qty || 1)));
+        price.textContent = money(Number(item.price || 0) * itemQty);
 
-        meta.append(qty, price);
-        li.append(name, meta);
+        const controls = document.createElement("div");
+        controls.className = "pay-cart-controls";
+        for(const [action,label,text] of [
+          ["decrease","Decrease quantity of " + item.name,"−"],
+          ["increase","Increase quantity of " + item.name,"+"],
+          ["remove","Remove " + item.name + " from cart","Remove"]
+        ]){
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "pay-cart-action";
+          if(action === "remove") button.classList.add("pay-cart-action-remove");
+          button.dataset.cartAction = action;
+          button.dataset.cartItem = String(item.id);
+          button.setAttribute("aria-label",label);
+          button.textContent = text;
+          controls.appendChild(button);
+        }
+
+        meta.append(qty,price,controls);
+        li.append(name,meta);
         list.appendChild(li);
       }
 
@@ -869,6 +908,51 @@
         $("continueBtn").disabled = false;
         $("clearCartBtn").disabled = false;
       }
+    }
+
+    function syncCartControls_(){
+      const cart=loadCart();
+      for(const button of document.querySelectorAll("[data-cart-action]")){
+        const item=cart.find(entry=>String(entry.id)===button.dataset.cartItem);
+        const qty=Math.max(1,Number(item?.qty||1));
+        const action=button.dataset.cartAction;
+        button.disabled=actionInFlight||isLocked()||!item
+          ||(action==="decrease"&&qty<=1)
+          ||(action==="increase"&&qty>=99);
+      }
+    }
+
+    function changeCartItem_(itemId,action){
+      if(actionInFlight||isLocked())return;
+      const cart=loadCart();
+      const index=cart.findIndex(item=>String(item.id)===String(itemId));
+      if(index<0)return;
+      if(action==="remove"){
+        cart.splice(index,1);
+      }else{
+        const item=cart[index];
+        const qty=Math.max(1,Number(item.qty||1));
+        if(action==="decrease"){
+          if(qty<=1)return;
+          item.qty=qty-1;
+        }else if(action==="increase"){
+          if(qty>=99)return;
+          item.qty=qty+1;
+        }else return;
+      }
+      saveCart(cart);
+      if(!cart.length){
+        resetOrderId();
+        clearCustomerInfo();
+        clearShippingAddress_();
+        setLocked(false);
+        localStorage.removeItem(LAST_SUBMISSION_KEY);
+        syncCustomerInputs();
+      }else{
+        invalidateShippingQuote_();
+      }
+      render();
+      setStatus(action==="remove"?"Item removed from cart.":"Cart quantity updated.","ok");
     }
 
     function validEmail(){
@@ -1179,6 +1263,11 @@
         setBusy(false);
       }
     }
+
+    $("cartList").addEventListener("click",event=>{
+      const button=event.target.closest("button[data-cart-action]");
+      if(button)changeCartItem_(button.dataset.cartItem,button.dataset.cartAction);
+    });
 
     $("continueBtn").addEventListener("click", saveOrder);
     $("stripePayBtn").addEventListener("click", startStripeCheckout_);
