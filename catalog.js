@@ -244,7 +244,17 @@
       name: "Wax Skull",
       price: 1.00,
       asset: "assets/previews/buttons/wax-skull-preview.webp"
-    }
+    },
+    "leather-coin-purse": { id: "leather-coin-purse", name: "Leather Coin Purse", price: 50.00, type: "physical" },
+    "leather-book-harness": { id: "leather-book-harness", name: "Leather Book Harness", price: 100.00, type: "physical" },
+    "oakenson": { id: "oakenson", name: "Oakenson Acorn Leather Shoulder Bag", price: 275.00, type: "physical" },
+    "howlette": { id: "howlette", name: "The Howlette", price: 65.00, type: "physical" },
+    "mushroom-magpie": { id: "mushroom-magpie", name: "Leather Mushroom Keychain — Magpie Inkcap", price: 20.00, type: "physical" },
+    "mushroom-amanita": { id: "mushroom-amanita", name: "Leather Mushroom Keychain — Amanita", price: 20.00, type: "physical" },
+    "mushroom-deathcap": { id: "mushroom-deathcap", name: "Leather Mushroom Keychain — Deathcap", price: 20.00, type: "physical" },
+    "mushroom-verdigris": { id: "mushroom-verdigris", name: "Leather Mushroom Keychain — Verdigris", price: 20.00, type: "physical" },
+    "mushroom-bolete": { id: "mushroom-bolete", name: "Leather Mushroom Keychain — Bolete", price: 20.00, type: "physical" },
+    "mushroom-webcap": { id: "mushroom-webcap", name: "Leather Mushroom Keychain — Webcap", price: 20.00, type: "physical" }
   };
 
   function normalizeName(value) {
@@ -321,6 +331,7 @@
             id: product.id,
             name: product.name,
             price: product.price,
+            type: product.type || "digital",
             qty: Math.max(
               1,
               Math.min(
@@ -332,5 +343,6 @@
         })
         .filter(Boolean);
     }
+
   };
 })();
