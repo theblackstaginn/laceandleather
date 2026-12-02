@@ -113,6 +113,11 @@
     const ORDER_KEY = "ll_order_id";
     const LOCK_KEY = "ll_cart_locked";
     const CUST_EMAIL_KEY = "ll_customer_email";
+    const CUST_NAME_KEY = "ll_customer_name";
+    const SHIPPING_ADDRESS_KEY = "ll_shipping_address_v1";
+    const SHIPPING_QUOTE_KEY = "ll_shipping_quote_v1";
+    const SHIPPING_SERVICE_KEY = "ll_shipping_service_v1";
+    const BOOK_FIT_KEY = "ll_book_fit_v1";
     const LAST_SUBMISSION_KEY = "ll_last_payment_submission";
     const ATTRIBUTION_KEY = "ll_attribution_v1";
 
@@ -166,13 +171,18 @@
         localStorage.removeItem(ORDER_KEY);
         localStorage.setItem(LOCK_KEY, "0");
         localStorage.removeItem(CUST_EMAIL_KEY);
+        localStorage.removeItem(CUST_NAME_KEY);
+        localStorage.removeItem(SHIPPING_ADDRESS_KEY);
+        localStorage.removeItem(SHIPPING_QUOTE_KEY);
+        localStorage.removeItem(SHIPPING_SERVICE_KEY);
+        localStorage.removeItem(BOOK_FIT_KEY);
         localStorage.removeItem(ATTRIBUTION_KEY);
 
         $("successCard").dataset.state = "success";
         $("successMark").textContent = "✓";
         $("successTitle").textContent = "Payment confirmed";
         $("successMessage").innerHTML =
-          "Thanks! Order <strong>" + orderId + "</strong> is paid. Your receipt and digital delivery are being prepared.";
+          "Thanks! Order <strong>" + orderId + "</strong> is paid. Your receipt is on its way; digital files will be emailed when included, and any handmade pieces are now in the workshop queue.";
         $("successDetail").textContent = "Stripe verification complete.";
       }catch(error){
         fail("Payment verification needs attention", error?.message || "We could not verify this payment.");
