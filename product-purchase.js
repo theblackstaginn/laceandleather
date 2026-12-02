@@ -62,7 +62,11 @@
     const addButton = event.target.closest("[data-add-product]");
     if (addButton) {
       event.preventDefault();
-      const product = addProduct(addButton.getAttribute("data-add-product"));
+      const selector = addButton.getAttribute("data-product-selector");
+      const selectedProductId = selector
+        ? document.querySelector(selector)?.value
+        : "";
+      const product = addProduct(selectedProductId || addButton.getAttribute("data-add-product"));
       if (product) flashButton(addButton, "Added to cart ✓");
       return;
     }
@@ -70,7 +74,11 @@
     const buyButton = event.target.closest("[data-buy-product]");
     if (buyButton) {
       event.preventDefault();
-      const product = addProduct(buyButton.getAttribute("data-buy-product"));
+      const selector = buyButton.getAttribute("data-product-selector");
+      const selectedProductId = selector
+        ? document.querySelector(selector)?.value
+        : "";
+      const product = addProduct(selectedProductId || buyButton.getAttribute("data-buy-product"));
       if (!product) return;
       window.location.assign("/pay.html?_v=LL-20261023-STORE1");
     }
