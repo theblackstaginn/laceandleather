@@ -452,6 +452,18 @@ a.collection-link:hover {
 }
 .tile-arrow { flex:0 0 auto; color:#dcb277; }
 .collection-grid-four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+/* Full-bleed, consistent image framing for the four workbench collections. */
+.workbench-section .collection-grid-four .collection-tile img {
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  object-position:center;
+}
+.workbench-section .collection-grid-four .collection-tile[href$="#book-journal-goods"] img {
+  object-position:center 72%;
+}
+.workbench-section .collection-grid-four .collection-oakenson img {
+  object-position:center top;
+}
 .archive-entry {
   display:grid;
   grid-template-columns:minmax(160px, .78fr) minmax(0,1.22fr);
