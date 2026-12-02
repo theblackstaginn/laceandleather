@@ -729,3 +729,22 @@ a.collection-link:hover {
   .compact-page .editorial-section { padding:14px 12px; }
   .compact-page .about-layout .editorial-card { width:min(100%,230px); }
 }
+
+/* The Howlette uses the existing product-card treatment without changing the collection grid. */
+.compact-page .howlette-product-grid {
+  grid-template-columns:minmax(0,420px);
+  justify-content:center;
+}
+.compact-page .howlette-price {
+  display:grid;
+  gap:3px;
+  line-height:1.25;
+}
+.compact-page .howlette-price strong { font-size:16px; }
+.compact-page .howlette-status { font-size:14px; opacity:.84; }
+.compact-page a.archive-add {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
