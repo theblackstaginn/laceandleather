@@ -80,7 +80,7 @@
         : "";
       const product = addProduct(selectedProductId || buyButton.getAttribute("data-buy-product"));
       if (!product) return;
-      window.location.assign("/pay.html?_v=LL-20261202-MERCHANT1");
+      window.location.assign("/pay.html?_v=LL-20261202-MERCHANT2");
     }
   });
 })();
