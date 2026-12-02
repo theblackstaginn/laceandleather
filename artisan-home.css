@@ -673,6 +673,7 @@ a.collection-link:hover {
 .compact-page .editorial-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
 .compact-page .editorial-card { overflow:hidden; border:1px solid rgba(218,170,105,.25); border-radius:12px; background:rgba(12,12,11,.65); text-align:left; }
 .compact-page .editorial-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.compact-page .editorial-section[aria-label="Handcrafted collections"] .editorial-card img { height:auto; }
 .compact-page .editorial-image-blank { width:100%; aspect-ratio:4/3; background:rgba(18,17,15,.42); }
 .compact-page .editorial-card-copy { padding:10px 12px 12px; }
 .compact-page .editorial-card h3 { margin:0 0 4px; color:#f0dfc5; font-size:18px; }
