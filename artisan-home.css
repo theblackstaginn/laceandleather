@@ -822,6 +822,16 @@ a.collection-link:hover {
   font-size:1rem;
   line-height:1.25;
 }
+#mushroomPurchase {
+  min-inline-size:0;
+  margin:0;
+  padding:0;
+  border:0;
+}
+#mushroomPurchase:disabled .archive-add {
+  opacity:.65;
+  cursor:default;
+}
 .handcrafted-products .mushroom-variant-label {
   display:block;
   margin:10px 0 4px;
