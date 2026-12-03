@@ -9,20 +9,23 @@
   <link rel="stylesheet" href="./artisan-home.css?v=LL-20261203-COLORWAYS" />
   <style>
     #foxglove .foxglove-photo-options,
-    #oakenson .foxglove-photo-options {
+    #oakenson .foxglove-photo-options,
+    #howlette .foxglove-photo-options {
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:8px;
       padding:8px 12px 0;
     }
     #foxglove .foxglove-photo-options button,
-    #oakenson .foxglove-photo-options button {
+    #oakenson .foxglove-photo-options button,
+    #howlette .foxglove-photo-options button {
       min-height:44px;
       padding:6px 8px;
       font-size:.9rem;
     }
     #foxglove .foxglove-photo-options button[aria-pressed="true"],
-    #oakenson .foxglove-photo-options button[aria-pressed="true"] {
+    #oakenson .foxglove-photo-options button[aria-pressed="true"],
+    #howlette .foxglove-photo-options button[aria-pressed="true"] {
       border-color:#e3c48f;
       background:rgba(105,72,41,.72);
     }
@@ -49,6 +52,11 @@
     <section class="editorial-grid handcrafted-products" aria-label="Available handmade products">
       <article class="editorial-card archive-product" id="howlette" aria-labelledby="howlette-title">
         <img id="pouches-reliquaries" src="./assets/handcrafted-preview/howlette.webp" alt="The Howlette, a hand-stitched brown leather envelope pouch with an ornate seal and a bone charm bound in crimson thread, arranged in a woodland apothecary setting." width="1448" height="1086" fetchpriority="high" decoding="async">
+        <div class="foxglove-photo-options" role="group" aria-label="Howlette product photographs">
+          <button class="archive-add" type="button" data-howlette-photo="cover" aria-controls="pouches-reliquaries" aria-pressed="true">Exterior</button>
+          <button class="archive-add" type="button" data-howlette-photo="interior" aria-controls="pouches-reliquaries" aria-pressed="false">Interior</button>
+        </div>
+        <noscript><p class="foxglove-photo-options"><a href="./assets/handcrafted-preview/02DA7155-CC96-4BB3-82E2-6CC183F68F26.png">View the interior photograph</a></p></noscript>
         <div class="editorial-card-copy"><h2 id="howlette-title">The Howlette</h2><p>A hand-stitched leather envelope pouch adorned with an ornate seal and a bone charm bound in crimson thread. A curious little keeper of coins, charms and secrets.</p></div>
         <div class="archive-buy"><div class="howlette-price"><strong>$65.00 USD</strong><span class="howlette-status">Made to order · 5–7 business days</span></div><button class="archive-add" type="button" data-add-product="howlette">Add to cart</button></div>
       </article>
@@ -140,6 +148,28 @@
         buttons.forEach(button => {
           button.addEventListener("click", () => {
             const view = views[button.dataset.oakensonPhoto];
+            if (!view) return;
+            photo.src = view.src;
+            photo.alt = view.alt;
+            buttons.forEach(control => control.setAttribute("aria-pressed", String(control === button)));
+          });
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const photo = document.getElementById("pouches-reliquaries");
+        const buttons = Array.from(document.querySelectorAll("#howlette [data-howlette-photo]"));
+        const views = {
+          cover: { src: photo.getAttribute("src"), alt: photo.alt },
+          interior: {
+            src: "./assets/handcrafted-preview/02DA7155-CC96-4BB3-82E2-6CC183F68F26.png",
+            alt: "Open Howlette leather envelope pouch showing its book-print fabric lining, hand-stitched edges and bone charm bound in crimson thread."
+          }
+        };
+        buttons.forEach(button => {
+          button.addEventListener("click", () => {
+            const view = views[button.dataset.howlettePhoto];
             if (!view) return;
             photo.src = view.src;
             photo.alt = view.alt;
