@@ -7,6 +7,23 @@
   <link rel="icon" href="./assets/l&amp;l_logo_stripe.png" />
   <link rel="stylesheet" href="./styles.css?v=LL-20261027-SEO1" />
   <link rel="stylesheet" href="./artisan-home.css?v=LL-20261203-COLORWAYS" />
+  <style>
+    #foxglove .foxglove-photo-options {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      padding:8px 12px 0;
+    }
+    #foxglove .foxglove-photo-options button {
+      min-height:44px;
+      padding:6px 8px;
+      font-size:.9rem;
+    }
+    #foxglove .foxglove-photo-options button[aria-pressed="true"] {
+      border-color:#e3c48f;
+      background:rgba(105,72,41,.72);
+    }
+  </style>
 </head><body>
   <div class="bg" aria-hidden="true"></div>
   <main class="wrap artisan-home compact-page handcrafted-page" id="top">
@@ -38,8 +55,13 @@
         <div class="archive-buy"><div class="howlette-price"><strong>$50.00 USD</strong><span class="howlette-status">Made to order · 5–7 business days</span></div><button class="archive-add" type="button" data-add-product="leather-coin-purse">Add to cart</button></div>
       </article>
       <article class="editorial-card archive-product" id="foxglove" aria-labelledby="foxglove-title">
-        <img src="./assets/handcrafted-preview/foxglove.webp" alt="Front and back views of the Foxglove coin purse, with russet ears, cream cheeks and an engraved brass-tone kiss lock." width="1086" height="1448" loading="lazy" decoding="async">
-        <div class="editorial-card-copy"><h2 id="foxglove-title">Foxglove</h2><p>A hand-stitched leather fox with cream cheeks, a little side-eye and a brass-tone kiss lock between its ears. The photo shows the front and back of one purse.</p></div>
+        <img id="foxglovePhoto" src="./assets/handcrafted-preview/foxglove.webp" alt="Front and back views of the Foxglove coin purse, with russet ears, cream cheeks and an engraved brass-tone kiss lock." width="1086" height="1448" loading="lazy" decoding="async">
+        <div class="foxglove-photo-options" role="group" aria-label="Foxglove product photographs">
+          <button class="archive-add" type="button" data-foxglove-photo="cover" aria-controls="foxglovePhoto" aria-pressed="true">Front &amp; back</button>
+          <button class="archive-add" type="button" data-foxglove-photo="interior" aria-controls="foxglovePhoto" aria-pressed="false">Interior</button>
+        </div>
+        <noscript><p class="foxglove-photo-options"><a href="./assets/handcrafted-preview/foxglove-interior-cast-shadow.webp">View the interior photograph</a></p></noscript>
+        <div class="editorial-card-copy"><h2 id="foxglove-title">Foxglove</h2><p>A hand-stitched leather fox with cream cheeks, a little side-eye and a brass-tone kiss lock between its ears. The front and back photo shows one purse; select Interior to see the floral lining.</p></div>
         <div class="archive-buy"><div class="howlette-price"><strong>$80.00 USD</strong><span class="howlette-status">Made to order · 5–7 business days</span></div><button class="archive-add" type="button" data-add-product="foxglove">Add to cart</button></div>
       </article>
       <article class="editorial-card archive-product" id="book-harness" aria-labelledby="book-harness-title">
@@ -74,6 +96,28 @@
         </div>
       </article>
     </section>
+    <script>
+      (() => {
+        const photo = document.getElementById("foxglovePhoto");
+        const buttons = Array.from(document.querySelectorAll("#foxglove [data-foxglove-photo]"));
+        const views = {
+          cover: { src: photo.getAttribute("src"), alt: photo.alt },
+          interior: {
+            src: "./assets/handcrafted-preview/foxglove-interior-cast-shadow.webp",
+            alt: "Open Foxglove leather coin purse showing the red floral lining and brass-tone kiss-lock clasp on a rustic wooden table."
+          }
+        };
+        buttons.forEach(button => {
+          button.addEventListener("click", () => {
+            const view = views[button.dataset.foxglovePhoto];
+            if (!view) return;
+            photo.src = view.src;
+            photo.alt = view.alt;
+            buttons.forEach(control => control.setAttribute("aria-pressed", String(control === button)));
+          });
+        });
+      })();
+    </script>
     <script src="./catalog.js?v=LL-20261203-FOXGLOVE"></script>
     <script src="./product-purchase.js?v=LL-20261202-MERCHANT2"></script>
     <script>
