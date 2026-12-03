@@ -249,6 +249,7 @@
     "leather-book-harness": { id: "leather-book-harness", name: "Leather Book Harness", price: 100.00, type: "physical" },
     "oakenson": { id: "oakenson", name: "Oakenson Acorn Leather Shoulder Bag", price: 275.00, type: "physical" },
     "howlette": { id: "howlette", name: "The Howlette", price: 65.00, type: "physical" },
+    "foxglove": { id: "foxglove", name: "Foxglove Leather Fox Coin Purse", price: 80.00, type: "physical" },
     "mushroom-magpie": { id: "mushroom-magpie", name: "Leather Mushroom Keychain — Magpie Inkcap", price: 20.00, type: "physical" },
     "mushroom-amanita": { id: "mushroom-amanita", name: "Leather Mushroom Keychain — Amanita", price: 20.00, type: "physical" },
     "mushroom-deathcap": { id: "mushroom-deathcap", name: "Leather Mushroom Keychain — Deathcap", price: 20.00, type: "physical" },
