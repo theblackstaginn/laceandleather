@@ -685,7 +685,6 @@ a.collection-link:hover {
 .compact-page .editorial-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
 .compact-page .editorial-card { overflow:hidden; border:1px solid rgba(218,170,105,.25); border-radius:12px; background:rgba(12,12,11,.65); text-align:left; }
 .compact-page .editorial-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
-.compact-page .editorial-section[aria-label="Handcrafted collections"] .editorial-card img { height:auto; }
 .compact-page .editorial-image-blank { width:100%; aspect-ratio:4/3; background:rgba(18,17,15,.42); }
 .compact-page .editorial-card-copy { padding:10px 12px 12px; }
 .compact-page .editorial-card h3 { margin:0 0 4px; color:#f0dfc5; font-size:18px; }
@@ -747,4 +746,111 @@ a.collection-link:hover {
   align-items:center;
   justify-content:center;
   text-decoration:none;
+}
+
+/* The Handcrafted catalog shares the storefront navigation and card finishes. */
+.handcrafted-collections {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+.handcrafted-collections a {
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  padding:8px;
+  border:1px solid rgba(218,170,105,.34);
+  border-radius:8px;
+  background:rgba(22,18,15,.9);
+  color:#efdab9;
+  font-size:1rem;
+  line-height:1.2;
+  text-decoration:underline;
+  text-decoration-color:rgba(218,170,105,.5);
+  text-underline-offset:3px;
+}
+.handcrafted-collections a:hover,
+.handcrafted-collections a:focus-visible { border-color:#dfb77e; }
+.handcrafted-page .handcrafted-products {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap:16px;
+  margin:0;
+}
+.handcrafted-products .archive-product {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:rgba(18,16,14,.95);
+}
+.handcrafted-products [id] { scroll-margin-top:5.5rem; }
+.handcrafted-products .editorial-card img {
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:#17130f;
+}
+.handcrafted-products .editorial-card-copy,
+.handcrafted-products .archive-buy { padding:14px 16px; }
+.handcrafted-products h2 {
+  text-align:left;
+  margin:0 0 6px;
+  color:#f4e3c8;
+  font-size:clamp(1.25rem,3vw,1.55rem);
+  line-height:1.2;
+}
+.handcrafted-products .editorial-card p {
+  text-align:left;
+  font-size:1rem;
+  line-height:1.45;
+}
+.handcrafted-products .archive-buy {
+  display:grid;
+  gap:10px;
+  margin-top:auto;
+  justify-content:stretch;
+}
+.handcrafted-products .howlette-price {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+}
+.handcrafted-products .archive-add {
+  min-height:44px;
+  width:100%;
+  font-size:1rem;
+  line-height:1.25;
+}
+.handcrafted-products .mushroom-variant-label {
+  display:block;
+  margin:10px 0 4px;
+  color:#efdab9;
+  font-size:1rem;
+}
+.handcrafted-products select {
+  width:100%;
+  min-height:44px;
+  padding:6px 10px;
+  border:1px solid rgba(219,177,117,.52);
+  border-radius:8px;
+  color-scheme:dark;
+  color:#f4e8d7;
+  background-color:#211b16;
+  font-size:1rem;
+}
+@media(max-width:760px) {
+  .handcrafted-collections { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .handcrafted-page .artisan-mobile-menu { position:static; }
+  .handcrafted-page .artisan-mobile-panel { right:0; }
+}
+@media(max-width:600px) {
+  .handcrafted-page { margin-top:10px; padding-inline:12px; }
+  .handcrafted-page .subpage-hero { padding:4px 0; }
+  .handcrafted-page .handcrafted-products { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:360px) {
+  .handcrafted-page .artisan-home-link { flex:0 1 auto; min-width:0; }
+  .handcrafted-page .artisan-mobile-menu summary { min-width:72px; gap:5px; padding-inline:8px; }
+  .handcrafted-page .artisan-nav .nav-cart { min-width:54px; padding-inline:8px; }
 }
