@@ -8,18 +8,21 @@
   <link rel="stylesheet" href="./styles.css?v=LL-20261027-SEO1" />
   <link rel="stylesheet" href="./artisan-home.css?v=LL-20261203-COLORWAYS" />
   <style>
-    #foxglove .foxglove-photo-options {
+    #foxglove .foxglove-photo-options,
+    #oakenson .foxglove-photo-options {
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:8px;
       padding:8px 12px 0;
     }
-    #foxglove .foxglove-photo-options button {
+    #foxglove .foxglove-photo-options button,
+    #oakenson .foxglove-photo-options button {
       min-height:44px;
       padding:6px 8px;
       font-size:.9rem;
     }
-    #foxglove .foxglove-photo-options button[aria-pressed="true"] {
+    #foxglove .foxglove-photo-options button[aria-pressed="true"],
+    #oakenson .foxglove-photo-options button[aria-pressed="true"] {
       border-color:#e3c48f;
       background:rgba(105,72,41,.72);
     }
@@ -71,6 +74,11 @@
       </article>
       <article class="editorial-card archive-product" id="oakenson" aria-labelledby="oakenson-title">
         <img id="bags-satchels" src="./assets/handcrafted-preview/oakenson-workbench.webp" alt="Oakenson, a handmade acorn-shaped leather shoulder bag with layered leather leaves and antique brass-tone hardware." width="1122" height="1402" loading="lazy" decoding="async">
+        <div class="foxglove-photo-options" role="group" aria-label="Oakenson product photographs">
+          <button class="archive-add" type="button" data-oakenson-photo="cover" aria-controls="bags-satchels" aria-pressed="true">Exterior</button>
+          <button class="archive-add" type="button" data-oakenson-photo="interior" aria-controls="bags-satchels" aria-pressed="false">Interior</button>
+        </div>
+        <noscript><p class="foxglove-photo-options"><a href="./assets/handcrafted-preview/IMG_2371.webp">View the interior photograph</a></p></noscript>
         <div class="editorial-card-copy"><h2 id="oakenson-title">Oakenson</h2><p>An acorn-shaped leather shoulder bag built from hand-stitched panels, crowned with layered leather leaves and a curled stem, with antique brass-tone hardware and a detachable strap. Approximately 8 inches tall.</p></div>
         <div class="archive-buy"><div class="howlette-price"><strong>$275.00 USD</strong><span class="howlette-status">Made to order · 10–15 business days</span></div><button class="archive-add" type="button" data-add-product="oakenson">Add to cart</button></div>
       </article>
@@ -110,6 +118,28 @@
         buttons.forEach(button => {
           button.addEventListener("click", () => {
             const view = views[button.dataset.foxglovePhoto];
+            if (!view) return;
+            photo.src = view.src;
+            photo.alt = view.alt;
+            buttons.forEach(control => control.setAttribute("aria-pressed", String(control === button)));
+          });
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const photo = document.getElementById("bags-satchels");
+        const buttons = Array.from(document.querySelectorAll("#oakenson [data-oakenson-photo]"));
+        const views = {
+          cover: { src: photo.getAttribute("src"), alt: photo.alt },
+          interior: {
+            src: "./assets/handcrafted-preview/IMG_2371.webp",
+            alt: "Open Oakenson acorn-shaped leather shoulder bag showing its black and gold cartographic fabric lining, layered leaves, brass-tone clasp and leather strap."
+          }
+        };
+        buttons.forEach(button => {
+          button.addEventListener("click", () => {
+            const view = views[button.dataset.oakensonPhoto];
             if (!view) return;
             photo.src = view.src;
             photo.alt = view.alt;
