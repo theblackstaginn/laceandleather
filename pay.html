@@ -493,7 +493,19 @@
 
     function loadCart(){
       const raw = safeParse(localStorage.getItem(CART_KEY), []);
-      return window.LaceLeatherCatalog.normalizeCart(raw);
+      const catalog = window.LaceLeatherCatalog;
+      const cart = catalog.normalizeCart(raw);
+      const repriced = Array.isArray(raw) && raw.some(item => {
+        const product = catalog.get(item?.id) || catalog.findByName(item?.name);
+        return product?.type === "physical" && Number(item.price) !== product.price;
+      });
+      if (repriced) {
+        // A saved unpaid order may already contain a snapshot at its old price.
+        localStorage.removeItem(ORDER_KEY);
+        setLocked(false);
+        saveCart(cart);
+      }
+      return cart;
     }
 
     function saveCart(cart){
