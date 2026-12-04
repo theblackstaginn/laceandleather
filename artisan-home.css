@@ -798,6 +798,19 @@ a.collection-link:hover {
   font-size:clamp(1.25rem,3vw,1.55rem);
   line-height:1.2;
 }
+:is(.handcrafted-products h2, .product-detail, .product-related) a:any-link {
+  color: #d99b70;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+:is(.handcrafted-products h2, .product-detail, .product-related) a:is(:hover, :focus-visible) {
+  color: #f1bb91;
+}
+:is(.handcrafted-products h2, .product-detail, .product-related) a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
 .handcrafted-products .editorial-card p {
   text-align:left;
   font-size:1rem;
