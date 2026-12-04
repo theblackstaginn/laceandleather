@@ -78,15 +78,17 @@
     /* Attribution is helpful, never required for purchasing. */
   }
 
-  /* Pinterest promoted traffic may append epik. It is useful for recognizing
-     the source, but we do not forward that click identifier to Metricool. */
-  if (hasPinterestClickId) {
+  /* Social platforms append per-click IDs. Keep the campaign tags and
+     product anchor, and remove click IDs before starting Metricool. */
+  if (hasPinterestClickId || params.has("fbclid")) {
     try {
       const clean = new URL(location.href);
       clean.searchParams.delete("epik");
+      clean.searchParams.delete("fbclid");
       const next = clean.pathname + (clean.search || "") + (clean.hash || "");
       history.replaceState(history.state, "", next);
       params.delete("epik");
+      params.delete("fbclid");
     } catch {
       /* URL cleanup is optional. */
     }
