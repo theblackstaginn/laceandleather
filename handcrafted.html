@@ -93,7 +93,7 @@
       </article>
       <article class="editorial-card archive-product" id="mushroom-keychains" aria-labelledby="mushroom-title">
         <img id="small-treasures" src="./assets/handcrafted-preview/mushroom-keychains-workbench.webp" alt="Layered handmade leather mushroom keychains in six woodland colorways." width="1122" height="1402" loading="lazy" decoding="async">
-        <div class="editorial-card-copy"><h2 id="mushroom-title">Leather Mushroom Keychain</h2><p>Individually cut and stitched leather mushrooms finished with a metal key ring. Choose a colorway below; each is made to order.</p>
+        <div class="editorial-card-copy"><h2 id="mushroom-title"><a href="./leather-mushroom-keychain.html">Leather Mushroom Keychain</a></h2><p>Individually cut and stitched leather mushrooms finished with a metal key ring. Choose a colorway below; each is made to order.</p>
           <label class="mushroom-variant-label" for="mushroomVariant">Colorway</label>
           <select id="mushroomVariant" aria-label="Choose a mushroom colorway">
             <option value="">Choose a colorway</option>
@@ -186,25 +186,7 @@
     </script>
     <script src="./catalog.js?v=LL-20261204-LIGHTER-ARMOR"></script>
     <script src="./product-purchase.js?v=LL-20261202-MERCHANT2"></script>
-    <script>
-      (() => {
-        const colorway = document.getElementById("mushroomVariant");
-        const photo = document.getElementById("small-treasures");
-        const groupSrc = photo.getAttribute("src");
-        const groupAlt = photo.alt;
-        const purchase = document.getElementById("mushroomPurchase");
-
-        function showSelectedColorway() {
-          const option = colorway.selectedOptions[0];
-          purchase.disabled = !colorway.value;
-          photo.src = colorway.value ? `./assets/handcrafted-preview/${option.value}.webp` : groupSrc;
-          photo.alt = colorway.value ? `${option.label} leather mushroom keychain with ${option.dataset.cap}.` : groupAlt;
-        }
-
-        colorway.addEventListener("change", showSelectedColorway);
-        window.addEventListener("pageshow", showSelectedColorway);
-      })();
-    </script>
+    <script src="./mushroom-colorways.js"></script>
     <footer class="site-footer compact-footer"><div class="footer-inner"><div class="brand">Lace &amp; Leather Arcane</div><nav class="footer-links" aria-label="Footer links"><a href="./about.html">About</a><a href="mailto:lace.and.leather65@gmail.com">Contact</a><a href="./refunds.html">Digital delivery &amp; returns</a><a href="./help.html">Help &amp; printing</a><a href="./privacy-policy.html">Privacy</a><a href="./digital-archive.html#licensing">Digital licensing</a><a href="./gallery.html">Gallery</a><a href="./commissions.html">Commissions</a><a href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer">Etsy</a><a href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer">Pinterest</a><a href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></nav></div></footer>
   </main>
 </body></html>
