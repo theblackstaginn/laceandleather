@@ -9,6 +9,8 @@
     const option = colorway.selectedOptions[0];
     purchase.disabled = !colorway.value;
     photo.src = colorway.value ? `./assets/handcrafted-preview/${option.value}.webp` : groupSrc;
+    const fullPhoto = photo.closest("figure")?.querySelector("[data-full-photo]");
+    if (fullPhoto) fullPhoto.href = photo.src;
     photo.alt = colorway.value ? `${option.label} leather mushroom keychain with ${option.dataset.cap}.` : groupAlt;
   }
 
