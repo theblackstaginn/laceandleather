@@ -1,5 +1,8 @@
 /* Lace & Leather Arcane: reversible Yuletide photography. */
 (function applyYuletidePhotos(doc, now) {
+  // Paused pending review of seasonal photography.
+  const campaignEnabled = false;
+  if (!campaignEnabled) return;
   // One seasonal campaign: December 4–25, 2026, US Eastern time.
   if (now < Date.parse("2026-12-04T05:00:00Z") || now >= Date.parse("2026-12-26T05:00:00Z")) return;
   const base = "./assets/handcrafted-preview/";
