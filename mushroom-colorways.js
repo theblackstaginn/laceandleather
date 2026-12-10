@@ -17,13 +17,14 @@
   const detail = document.getElementById("mushroom-detail");
   if (detail) {
     const restore = () => {
-      const slug = location.hash.slice(1);
+      const slug = location.hash.slice(1) || new URLSearchParams(location.search).get("color") || "";
       const match = Array.from(colorway.options).find(option => option.value === "mushroom-" + slug);
       colorway.value = match ? match.value : "";
       showSelectedColorway();
     };
     colorway.addEventListener("change", () => {
       const url = new URL(location.href);
+      url.searchParams.delete("color");
       url.hash = colorway.value.replace(/^mushroom-/, "");
       history.replaceState(history.state, "", url);
     });
