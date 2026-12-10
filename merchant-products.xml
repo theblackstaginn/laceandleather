@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>Lace &amp; Leather Arcane - Handcrafted Goods</title>
+    <title>Lace &amp; Leather Arcane - Handcrafted Goods and Digital Archive</title>
     <link>https://laceleatherarcane.com/</link>
-    <description>Made-to-order handcrafted leather goods for US online customers.</description>
+    <description>Made-to-order handcrafted leather goods and downloadable creative assets for US online customers.</description>
     <item>
       <g:id>mushroom-magpie</g:id>
       <g:title>Handmade Leather Mushroom Keychain - Magpie Inkcap</g:title>
@@ -282,6 +282,199 @@
       <g:shipping_length>13 in</g:shipping_length>
       <g:shipping_width>10 in</g:shipping_width>
       <g:shipping_height>10 in</g:shipping_height>
+    </item>
+    <item>
+      <g:id>grimoire</g:id>
+      <g:title>Grimoire Parchment Textures — Vol. 3 (Digital Download)</g:title>
+      <g:description>12 aged parchment textures for grimoire printables, Book of Shadows pages and spellbook backgrounds. Includes JPG files and common-size printable PDF layouts. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/grimoire-pages.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/08a790/8748883553/il_fullxfull.8748883553_1uqi.jpg</g:image_link>
+      <g:additional_image_link>https://i.etsystatic.com/63811998/r/il/6a6164/8748521753/il_fullxfull.8748521753_3d4f.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4.25 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>grimoire-journal</g:id>
+      <g:title>Printable Grimoire Pages — Book of Shadows &amp; Tarot (Digital Download)</g:title>
+      <g:description>8 printable grimoire pages for Book of Shadows entries, tarot pulls, rituals and reflection. Includes JPG files and journal page PDFs in A4, A5 and Letter. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/grimoire-journal-pages.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/06ec36/8701032852/il_fullxfull.8701032852_glk6.jpg</g:image_link>
+      <g:additional_image_link>https://i.etsystatic.com/63811998/r/il/5e07ed/8700714786/il_fullxfull.8700714786_qqu6.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3.50 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>mapmaker</g:id>
+      <g:title>Fantasy Map Paper — Mapmakers Series (Digital Download)</g:title>
+      <g:description>15 fantasy map paper textures with aged parchment grain and weathered atlas character for cartography, RPG handouts and worldbuilding. Includes JPG and PDF. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/mapmaker-sheets.html</g:link>
+      <g:image_link>https://laceleatherarcane.com/assets/mapmaker/mapmakers-cover-20261018-approved.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>5.00 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>volone</g:id>
+      <g:title>Printable Parchment Paper — Parchment Light Vol. 1 (Digital Download)</g:title>
+      <g:description>10 light aged parchment paper textures for printable journal pages, book interiors and stationery. Includes JPG files and common-size printable PDFs. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/light-aged-parchment-vol-1.html</g:link>
+      <g:image_link>https://laceleatherarcane.com/assets/vol-one/parchment-light-v1-cover-20261018-approved.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4.25 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>smithy</g:id>
+      <g:title>Dark Parchment Textures — Smithy (Digital Download)</g:title>
+      <g:description>12 forge-worn dark parchment textures for printable grimoire paper, fantasy maps and RPG handouts. Includes JPG files and common-size printable PDF layouts. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/smithy-textures.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/b6bf34/8748925265/il_fullxfull.8748925265_9po1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>5.00 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>voltwo</g:id>
+      <g:title>Victorian Printable Parchment — Parchment Light Vol. 2 (Digital Download)</g:title>
+      <g:description>8 Victorian printable parchment designs with ornate borders and open writing centers for journal pages, grimoires and stationery. Includes JPG and PDF files. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/parchment-light-vol-2.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/e2064c/8749308451/il_fullxfull.8749308451_sfyu.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3.75 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>illuminated</g:id>
+      <g:title>Printable Medieval Parchment — Illuminated Manuscripts Vol. 1 (Digital Download)</g:title>
+      <g:description>14 printable medieval parchment designs with illuminated borders for junk journal pages, grimoire backgrounds and fantasy stationery. JPG, PNG and PDF files. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/illuminated-manuscripts-vol-1.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/3413c5/8771796859/il_fullxfull.8771796859_fwe5.jpg</g:image_link>
+      <g:additional_image_link>https://i.etsystatic.com/63811998/r/il/bc4bdd/8723975548/il_fullxfull.8723975548_kl6y.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>5.00 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>antiquarians-cabinet</g:id>
+      <g:title>The Antiquarian’s Cabinet (Digital Download)</g:title>
+      <g:description>20 vintage junk journal printables with aged ledger, botanical and parchment details. Includes transparent-border PNGs and 500 common-size PDF layouts. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/antiquarians-cabinet.html</g:link>
+      <g:image_link>https://laceleatherarcane.com/assets/covers/antiquarians-cabinet-vol-1.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>7.50 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>bookmaker</g:id>
+      <g:title>Wax Seal PNG Clipart &amp; Old-World Bookmaker Embellishments (Digital Download)</g:title>
+      <g:description>10 transparent wax seal PNGs and fantasy embellishments to layer over junk journal pages, grimoire printables and fantasy stationery. Digital download; no physical item shipped.</g:description>
+      <g:link>https://laceleatherarcane.com/bookmaker-stickers-seals-vol-1.html</g:link>
+      <g:image_link>https://i.etsystatic.com/63811998/r/il/7956b4/8748943977/il_fullxfull.8748943977_72cd.jpg</g:image_link>
+      <g:additional_image_link>https://i.etsystatic.com/63811998/r/il/19d8cb/8748514397/il_fullxfull.8748514397_2zul.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2.00 USD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Lace &amp; Leather Arcane</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Digital Archive &gt; Downloadable creative assets</g:product_type>
+      <g:shipping_label>digital-download</g:shipping_label>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Digital delivery</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
     </item>
   </channel>
 </rss>
