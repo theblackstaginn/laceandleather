@@ -52,8 +52,9 @@
       "sameAs": [
         "https://instagram.com/lace.and.leather65",
         "https://pinterest.com/laceandleather65",
-        "https://payhip.com/LaceLeather65",
-        "https://www.etsy.com/shop/laceLeatherArcane"
+        "https://laceleatherarcane.itch.io/",
+        "https://www.etsy.com/shop/laceLeatherArcane",
+        "https://www.tiktok.com/@lace.and.leather.arcane"
       ]
     },
     {
@@ -665,14 +666,34 @@
       --seal-offset-x:0.00000000;
       --seal-offset-y:0.00000000;
     }
+    .social-icons .seal-tiktok{
+      --seal-scale:1.08016878;
+      --seal-offset-x:0.00000000;
+      --seal-offset-y:0.00000000;
+    }
+    .artisan-home .hero .social-icons{
+      align-items:center;
+      align-self:center;
+      gap:10px;
+      margin:8px auto 0;
+      max-width:100%;
+    }
+    .artisan-home .hero .social-icons .seal img{
+      pointer-events:none;
+    }
+    .social-icons .seal:focus-visible{
+      outline:2px solid #e3c48f;
+      outline-offset:2px;
+      border-radius:10px;
+    }
     @media (min-width:769px){
       .social-icons{--seal-size:64px;}
     }
     @media (max-width:420px){
       .social-icons{
-        --seal-size:70px;
-        --seal-slot-width:120px;
-        --seal-slot-height:80px;
+        --seal-size:58px;
+        --seal-slot-width:88px;
+        --seal-slot-height:68px;
       }
     }
     /* Merged homepage gallery: intentionally scoped to prevent checkout/catalog style changes. */
@@ -741,6 +762,23 @@
         <p class="hero-eyebrow">An independent artisan workshop</p>
         <h1 class="tagline">Goods for a world less ordinary.</h1>
         <p class="subtag">Handcrafted leatherwork, arcane curiosities and old-world artistry.</p>
+        <nav class="social-icons" aria-label="Shop and follow">
+          <a class="seal seal-etsy" href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer" aria-label="Etsy" title="Etsy">
+            <img decoding="async" src="./assets/social-icons/etsy-icon.webp" alt="Etsy" />
+          </a>
+          <a class="seal seal-tiktok" href="https://www.tiktok.com/@lace.and.leather.arcane" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <img decoding="async" src="./assets/social-icons/tiktok-icon.webp" alt="TikTok" />
+          </a>
+          <a class="seal seal-instagram" href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <img decoding="async" src="./assets/social-icons/instagram-icon.webp" alt="Instagram" />
+          </a>
+          <a class="seal seal-pinterest" href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest">
+            <img decoding="async" src="./assets/social-icons/pinterest-icon.webp" alt="Pinterest" />
+          </a>
+          <a class="seal seal-itch" href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io" title="itch.io">
+            <img decoding="async" src="./assets/social-icons/itch-icon.webp" alt="itch.io" />
+          </a>
+        </nav>
       </div>
     </header>
 
@@ -813,7 +851,7 @@
           <a href="./digital-archive.html#licensing">Digital licensing</a>
           <a href="./gallery.html">Gallery</a>
           <a href="./commissions.html">Commissions</a>
-          <a href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer">Etsy</a><a href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer">Pinterest</a><a href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+          <a href="https://www.etsy.com/shop/laceLeatherArcane" target="_blank" rel="noopener noreferrer">Etsy</a><a href="https://www.tiktok.com/@lace.and.leather.arcane" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://instagram.com/lace.and.leather65" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pinterest.com/laceandleather65" target="_blank" rel="noopener noreferrer">Pinterest</a><a href="https://laceleatherarcane.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
         </nav>
         <p class="footer-note">Handcrafted goods · Digital Archive · Independent workshop</p>
       </div>
