@@ -99,6 +99,9 @@ select:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
 .stock-row input { min-width:0; padding:8px; font-size:16px; }
 .stock-heading { color:var(--muted); font-size:11px; }
 .event-form .primary,.detail .primary { background:var(--copper); border-color:var(--copper); color:#241b11; font-weight:700; padding:10px 14px; }
+.qr-code { display:block; width:min(100%,290px); height:auto; margin:4px auto; border:8px solid white; border-radius:10px; background:white; }
+.checkout-link { display:block; text-align:center; padding:12px; color:var(--gold); text-decoration:underline; border:1px solid var(--line); border-radius:9px; font-weight:650; overflow-wrap:anywhere; }
+.qr-actions { display:grid; gap:8px; }
 .available { font:500 11px/1.25 var(--sans); color:var(--muted); }
 .product:disabled { opacity:.48; }
 .report-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0; }
@@ -203,7 +206,7 @@ select:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
       <p class="hint">Sandbox amounts only. Cash records are test sales, not live receipts.</p>
       <div class="methods" aria-label="Payment method">
         <button class="method" data-method="cash" type="button" aria-pressed="false" disabled>Cash<small>Record a test cash sale</small></button>
-        <button class="method" data-method="qr" type="button" aria-pressed="false" disabled>QR Checkout<small>Not connected yet</small></button>
+        <button class="method" data-method="qr" type="button" aria-pressed="false" disabled>QR Checkout<small id="qr-method-label">Not connected yet</small></button>
         <button class="method" data-method="tap" type="button" aria-pressed="false" disabled>Tap to Pay<small>Not connected yet</small></button>
       </div>
       <div id="detail" class="detail" hidden></div><p id="payment-status" class="status" role="status" aria-live="polite"></p>

@@ -15,6 +15,7 @@ test('authenticated atomic cash route updates isolated event stock and report id
  const call=await start(t,'local-test-token-not-a-real-secret-000');
  assert.equal((await call('/events','GET',null,'')).status,401);
  assert.equal((await call('/cash-sales','POST',{},'')).status,401);
+ assert.equal((await call('/qr-sales','POST',{})).status,503);
  const event={id:'e2',name:'Cash rehearsal',rate_bps:700,stock:{mushrooms:{qty:3,price:2000}}};
  assert.equal((await call('/events','POST',event)).status,201);
  assert.equal((await call('/events')).body.events[0].name,'Cash rehearsal');

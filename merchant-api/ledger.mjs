@@ -36,6 +36,22 @@ export function openLedger(path=':memory:'){
    db.prepare('UPDATE sales SET tendered_cents=?,change_cents=?,recorded_by=? WHERE id=?').run(tendered,tendered-sale.total,actor,id);
    return get(id);
  }
+ function prepareQr({event_id,request_id,items,expected_total_cents},actor=null){
+   return tx(()=>{
+     const sale=prepareSale({event_id,request_id,items,method:'qr'});
+     check(Number.isSafeInteger(expected_total_cents)&&sale.total===expected_total_cents,'Total changed; refresh inventory before trying again');
+     if(sale.status==='pending'&&!sale.recorded_by&&actor)db.prepare('UPDATE sales SET recorded_by=? WHERE id=?').run(actor,sale.id);
+     return get(sale.id);
+   });
+ }
+ function releaseQr(id,sessionRef){
+   return tx(()=>{
+     const sale=get(id);check(sale.method==='qr'&&sale.session_ref===sessionRef,'QR session mismatch');
+     if(sale.status!=='pending')return sale;
+     for(const l of sale.lines){const result=db.prepare('UPDATE stock SET reserved=reserved-? WHERE event_id=? AND sku=? AND reserved>=?').run(l.qty,sale.event_id,l.sku,l.qty);check(result.changes===1,'Inconsistent stock reservation')}
+     db.prepare("UPDATE sales SET status='cancelled' WHERE id=?").run(id);return get(id);
+   });
+ }
  function payCash(id,tendered,actor=null){return tx(()=>settleCash(id,tendered,actor))}
  function recordCash({event_id,request_id,items,tendered_cents,expected_total_cents},actor=null){
    return tx(()=>{
@@ -48,5 +64,5 @@ export function openLedger(path=':memory:'){
  function cancel(id){return tx(()=>{const s=get(id);check(s.status==='pending','Only pending sales can be cancelled');check(s.method==='cash','Card reservations require verified cancellation or expiration');for(const l of s.lines)db.prepare('UPDATE stock SET reserved=reserved-? WHERE event_id=? AND sku=?').run(l.qty,s.event_id,l.sku);db.prepare("UPDATE sales SET status='cancelled' WHERE id=?").run(id);return get(id)})}
  function report(id){event(id);return db.prepare("SELECT method,count(*) AS sales,COALESCE(sum(subtotal),0) AS subtotal,COALESCE(sum(tax),0) AS tax,COALESCE(sum(total),0) AS total FROM sales WHERE event_id=? AND status='paid' GROUP BY method ORDER BY method").all(id)}
  function snapshot(id){return tx(()=>({inventory:inventory(id),report:report(id),sales:recentSales(id)}))}
- return {get,snapshot,listEvents,createEvent,inventory,createSale,attachSession,finalize,payCash,recordCash,recentSales,cancel,report,close:()=>db.close()};
+ return {get,snapshot,listEvents,createEvent,inventory,createSale,prepareQr,releaseQr,attachSession,finalize,payCash,recordCash,recentSales,cancel,report,close:()=>db.close()};
 }
