@@ -1,10 +1,17 @@
 import http from 'node:http';
+import {readFileSync} from 'node:fs';
 import { timingSafeEqual } from 'node:crypto';
 import { openLedger, CATALOG } from './ledger.mjs';
+import { createMerchantAuth } from './auth.mjs';
 const required=name=>{const value=process.env[name];if(!value)throw new Error(name+' required');return value};
 const key=process.env.STRIPE_TEST_SECRET_KEY||'', secret=process.env.STRIPE_TEST_WEBHOOK_SECRET||'', token=process.env.MERCHANT_API_TOKEN||'', returnUrl=process.env.MERCHANT_RETURN_URL||'';
 if(key&&!/^(sk|rk)_test_/.test(key))throw new Error('Preview requires Stripe sandbox credentials');
 if(token&&token.length<32)throw new Error('Merchant API token must be at least 32 characters');
+const authConfig={url:process.env.MERCHANT_SUPABASE_URL||'',publishableKey:process.env.MERCHANT_SUPABASE_PUBLISHABLE_KEY||'',allowedUserIds:process.env.MERCHANT_ALLOWED_USER_IDS||''};
+const ownerAuth=createMerchantAuth(authConfig);
+const registerHtml=readFileSync(new URL('./register.html',import.meta.url));
+const registerScript=readFileSync(new URL('./register.js',import.meta.url));
+if(ownerAuth&&token)throw new Error('Remove the legacy merchant token when Supabase authorization is configured');
 const returnBase=returnUrl?new URL(returnUrl):null;if(returnBase&&returnBase.protocol!=='https:')throw new Error('HTTPS return URL required');
 const stripeConfigured=Boolean(key&&secret&&returnBase);
 const Stripe=stripeConfigured?(await import('stripe')).default:null;
@@ -19,10 +26,14 @@ async function checkout(sale){assert(sale.status==='pending'&&sale.method==='qr'
 async function paidSession(s){if(s.metadata?.channel!=='merchant_sandbox')return;const sale=db.get(s.metadata.merchant_sale_id);verifySession(s,sale);if(s.payment_status!=='paid')return;assert(typeof s.payment_intent==='string','PaymentIntent unavailable');if(sale.status==='pending'&&!sale.session_ref)db.attachSession(sale.id,s.id);db.finalize(sale.id,{method:'qr',amount:s.amount_total,provider_ref:s.payment_intent})}
 async function verifyTap(sale,id){assert(sale.method==='tap','Not a Tap to Pay sale');assert(typeof id==='string'&&/^pi_[a-zA-Z0-9]+$/.test(id),'Valid PaymentIntent ID required');const p=await stripe.paymentIntents.retrieve(id,{expand:['latest_charge']});assert(p.livemode===false&&p.status==='succeeded'&&p.currency==='usd'&&p.amount_received===sale.total,'Payment not confirmed or amount mismatch');assert(p.created*1000>=sale.created-1000,'Payment predates sale');assert(p.latest_charge?.payment_method_details?.type==='card_present'&&p.latest_charge?.refunded===false&&p.latest_charge?.amount_refunded===0,'Not an unrefunded in-person card payment');return db.finalize(sale.id,{method:'tap',amount:p.amount_received,provider_ref:p.id})}
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');const path=url.pathname;
-if(req.method==='GET'&&path==='/health')return json(res,200,{ok:true,mode:'sandbox',merchant_access_configured:Boolean(token),stripe_configured:stripeConfigured});
+if(req.method==='GET'&&(path==='/'||path==='/register.js')){const isHtml=path==='/';const authOrigin=ownerAuth?new URL(authConfig.url).origin:'';res.writeHead(200,{'Content-Type':isHtml?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' "+authOrigin+"; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"});return res.end(isHtml?registerHtml:registerScript);}
+if(req.method==='GET'&&path==='/auth/config'){if(!ownerAuth)return json(res,503,{error:'Merchant access is not configured'});return json(res,200,{url:new URL(authConfig.url).origin,publishableKey:authConfig.publishableKey});}
+if(req.method==='GET'&&path==='/health')return json(res,200,{ok:true,mode:'sandbox',merchant_access_configured:Boolean(ownerAuth||token),stripe_configured:stripeConfigured});
 if(req.method==='POST'&&path==='/stripe/webhook'){if(!stripeConfigured)return json(res,503,{error:'Stripe sandbox is not configured'});let event;try{event=stripe.webhooks.constructEvent(await raw(req),req.headers['stripe-signature'],secret)}catch{return json(res,400,{error:'Invalid webhook signature'})}if(event.livemode!==false)return json(res,400,{error:'Live events not accepted'});if(['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type)){try{await paidSession(event.data.object)}catch(e){console.error('Merchant webhook reconciliation failed');return json(res,503,{error:'Reconciliation pending'})}}return json(res,200,{ok:true})}
-if(!token)return json(res,503,{error:'Merchant access is not configured'});
-if(!matchToken(req))return json(res,401,{error:'Unauthorized'});
+if(!ownerAuth&&!token)return json(res,503,{error:'Merchant access is not configured'});
+let userId=null;
+if(ownerAuth){const auth=await ownerAuth(req.headers.authorization);if(auth.status!==200)return json(res,auth.status,{error:auth.status===403?'Merchant access denied':auth.status===503?'Authentication service unavailable':'Unauthorized'});userId=auth.userId;}else if(!matchToken(req))return json(res,401,{error:'Unauthorized'});
+if(req.method==='GET'&&path==='/auth/me')return json(res,200,{ok:true,mode:'sandbox',user_id:userId});
 if(req.method==='GET'&&path==='/catalog')return json(res,200,{catalog:CATALOG,prices:'draft defaults'});
 if(req.method==='POST'&&path==='/events')return json(res,201,db.createEvent(await body(req)));
 if(req.method==='POST'&&path==='/sales'){const b=await body(req);if(['qr','tap'].includes(b.method)&&!stripeConfigured)return json(res,503,{error:'Stripe sandbox is not configured'});return json(res,201,db.createSale(b));}
